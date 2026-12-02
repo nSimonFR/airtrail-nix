@@ -67,8 +67,8 @@ let
       depsProd = "sha256-ckq/vmGs4jvm84KbHp5VQbKvvmwMaGSNpNWgTp2CsAE=";
     };
     x86_64-linux = {
-      depsBuild = "sha256-DlJgrNDse/qjZfW1rvLMxSGZDS6FLI5AyaaYn3mh4ks=";
-      depsProd = "sha256-UkHPkEPT72NS66Iqjmbn0T3+8TNseoEx/YaaTMGGQ7s=";
+      depsBuild = "sha256-x6GhxdQK49nePBZzrcmvbFLcs210yCbmNxoLm38k3og=";
+      depsProd = "sha256-MXavkSNRLdSmcO0SqxDf9RwkUe+souMXJl+k5LSDhts=";
     };
   };
 
