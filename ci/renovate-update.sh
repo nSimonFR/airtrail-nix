@@ -73,7 +73,7 @@ PY
 
 recompute_fod() {
   local attr="$1" out got
-  out=$(nix build ".#airtrail.$attr" --no-link 2>&1) || true
+  out=$(nix build ".#airtrail.$attr" --no-link --print-out-paths 2>&1) || true
   if printf '%s\n' "$out" | grep -q 'hash mismatch'; then
     got=$(printf '%s\n' "$out" | grep -oE 'got:[[:space:]]+sha256-[A-Za-z0-9+/=]+' | grep -oE 'sha256-[A-Za-z0-9+/=]+' | head -1)
     [ -n "$got" ] || { printf '%s\n' "$out"; echo "ERROR: $attr mismatch without a got: hash"; exit 1; }
