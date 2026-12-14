@@ -63,8 +63,8 @@ let
   # so ci/renovate-update.sh can target `<system>.<attr>` unambiguously.
   depsHashes = {
     aarch64-linux = {
-      depsBuild = "sha256-DAtPuyLbN5Jsauzx3e0D8lMDbi4l8es2Xxui7t6bt0M=";
-      depsProd = "sha256-ckq/vmGs4jvm84KbHp5VQbKvvmwMaGSNpNWgTp2CsAE=";
+      depsBuild = "sha256-FnqswdOEKoLBS9uwdQjBT2ioTnrbwqXdJzmHfxAg0Yg=";
+      depsProd = "sha256-ceoYq24X3+IYNS7Nyqz0z2fCC3kBBkTQWw9Y1ddQt3k=";
     };
     x86_64-linux = {
       depsBuild = "sha256-NhOnaOASIikuFdNvXuQzApRQQEfl85tkSioVVeteBFo=";
