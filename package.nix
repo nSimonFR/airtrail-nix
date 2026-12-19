@@ -39,13 +39,13 @@
 
 let
   pname = "airtrail";
-  version = "3.15.0";
+  version = "3.15.1";
 
   src = fetchFromGitHub {
     owner = "johanohly";
     repo = "AirTrail";
     rev = "v${version}";
-    hash = "sha256-cZJksAlrDs5fQwqRCNQGLWsq4Bsgc0YUjhVvMIfN4qA=";
+    hash = "sha256-8lohF2wM+nl91Lalp2BUuT1GAdibgjn4cX/bbeUpz3U=";
   };
 
   # Shared env for the two bun-install FODs. Skip browser/binary downloads that
@@ -67,8 +67,8 @@ let
       depsProd = "sha256-ceoYq24X3+IYNS7Nyqz0z2fCC3kBBkTQWw9Y1ddQt3k=";
     };
     x86_64-linux = {
-      depsBuild = "sha256-NhOnaOASIikuFdNvXuQzApRQQEfl85tkSioVVeteBFo=";
-      depsProd = "sha256-MAP8uMwo/Yat69iFRD6KiYwMsEy0Qu8sX50p2CONMC0=";
+      depsBuild = "sha256-QtUziWad/opWEArexlotJXy3T9M9/KWa+SUr93Su1mY=";
+      depsProd = "sha256-WGoy3ne8+yA8N9K/mJNa3DWNCc8DHUH2jlvlrX16UqE=";
     };
   };
 
