@@ -1,0 +1,35 @@
+name: aarch64 build
+
+# nic-os runs AirTrail on the rpi5 (aarch64-linux). renovate.yml runs on x86_64 and
+# renovate-hashes-arm.yml only recomputes the aarch64 bun FOD hashes; neither builds
+# the package. This one builds it on a native arm64 runner against the nixpkgs nic-os
+# main has locked (nic-os imports this flake with `inputs.nixpkgs.follows`), so a
+# wrong hash or an upstream build change fails here instead of nic-os's `build rpi5`.
+# Renovate PRs are opened with the Actions token, so `pull_request` does not start
+# on them: dispatch with `gh workflow run aarch64-build.yml --ref <branch>`.
+
+on:
+  pull_request:
+    paths: ["*.nix", "flake.lock", "ci/**", ".github/workflows/aarch64-build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@main
+      - name: Read nic-os's nixpkgs
+        id: nixpkgs
+        run: |
+          rev=$(curl -fsSL https://raw.githubusercontent.com/nSimonFR/nic-os/main/flake.lock \
+            | jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.rev')
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+      - name: Build AirTrail (aarch64-linux)
+        run: |
+          nix build -L --no-link --override-input nixpkgs "github:NixOS/nixpkgs/${{ steps.nixpkgs.outputs.rev }}" \
+            .#packages.aarch64-linux.default
